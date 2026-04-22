@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <style>
+    body {
+      font-family: Arial;
+      max-width: 400px;
+      margin: auto;
+      padding: 20px;
+    }
+    input, select, textarea {
+      width: 100%;
+      margin-bottom: 10px;
+      padding: 8px;
+    }
+    button {
+      background-color: #4CAF50;
+      color: white;
+      padding: 10px;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Personal Information Form</h2>
+
+<input type="text" id="first_name" placeholder="First Name" required>
+<input type="text" id="middle_name" placeholder="Middle Name">
+<input type="text" id="last_name" placeholder="Last Name" required>
+
+<input type="number" id="age" placeholder="Age" required>
+
+<select id="sex">
+  <option value="">Select Sex</option>
+  <option value="Male">Male</option>
+  <option value="Female">Female</option>
+</select>
+
+<textarea id="address" placeholder="Address"></textarea>
+
+<button onclick="submitData()">Submit</button>
+
+<script>
+function submitData() {
+  const data = {
+    first_name: document.getElementById('first_name').value,
+    middle_name: document.getElementById('middle_name').value,
+    last_name: document.getElementById('last_name').value,
+    age: document.getElementById('age').value,
+    sex: document.getElementById('sex').value,
+    address: document.getElementById('address').value
+  };
+
+  google.script.run.withSuccessHandler(function(response) {
+    alert(response);
+    document.querySelectorAll("input, textarea").forEach(el => el.value = "");
+    document.getElementById("sex").selectedIndex = 0;
+  }).submitForm(data);
+}
+</script>
+
+</body>
+</html>

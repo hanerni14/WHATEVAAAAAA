@@ -1,0 +1,19 @@
+function doGet() {
+  return HtmlService.createHtmlOutputFromFile('index');
+}
+
+function submitForm(data) {
+  const sheet = SpreadsheetApp.openById("1Dx-DjMWQaoUF5mU6qOK-SR_2uVmJu_rRXs4mEFl84E0")
+    .getSheetByName("Sheet1"); // change if your sheet name is different
+
+  sheet.appendRow([
+    data.first_name,
+    data.middle_name,
+    data.last_name,
+    data.age,
+    data.sex,
+    data.address
+  ]);
+
+  return "Submitted successfully!";
+}
